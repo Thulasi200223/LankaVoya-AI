@@ -1,121 +1,329 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [activeTab, setActiveTab] = useState('Explore')
+
+  const destinations = [
+    {
+      name: 'Ella',
+      subtitle: 'Mountains & mist',
+      emoji: '⛰️',
+    },
+    {
+      name: 'Mirissa',
+      subtitle: 'Beaches & sunsets',
+      emoji: '🌊',
+    },
+    {
+      name: 'Sigiriya',
+      subtitle: 'Heritage & adventure',
+      emoji: '🏛️',
+    },
+  ]
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="app">
+      {/* Navigation */}
+      <nav className="navbar">
+        <div className="brand">
+          <div className="brand-mark">LV</div>
+          <div>
+            <div className="brand-name">LankaVoya</div>
+            <div className="brand-ai">AI TRAVEL COMPANION</div>
+          </div>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+
+        <div className="nav-links">
+          {['Explore', 'Plan Trip', 'Destinations', 'About'].map((item) => (
+            <button
+              key={item}
+              className={activeTab === item ? 'nav-link active' : 'nav-link'}
+              onClick={() => setActiveTab(item)}
+            >
+              {item}
+            </button>
+          ))}
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
+
+        <button className="nav-ai-btn">
+          <span>✦</span>
+          Ask LankaVoya
         </button>
-      </section>
+      </nav>
 
-      <div className="ticks"></div>
+      {/* Hero */}
+      <main>
+        <section className="hero-section">
+          <div className="hero-glow glow-one"></div>
+          <div className="hero-glow glow-two"></div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+          <div className="hero-content">
+            <div className="eyebrow">
+              <span className="status-dot"></span>
+              AI-POWERED SRI LANKA TRAVEL
+            </div>
+
+            <h1>
+              Discover Sri Lanka.
+              <br />
+              <span>Travel smarter.</span>
+            </h1>
+
+            <p className="hero-description">
+              Your intelligent travel companion for discovering places,
+              planning personalized journeys, and experiencing Sri Lanka
+              your way.
+            </p>
+
+            <div className="hero-actions">
+              <button className="primary-btn">
+                <span>✦</span>
+                Start Exploring
+                <span>→</span>
+              </button>
+
+              <button className="secondary-btn">
+                <span className="play-icon">▶</span>
+                Talk to AI
+              </button>
+            </div>
+
+            <div className="hero-trust">
+              <div className="avatar-stack">
+                <span>👤</span>
+                <span>👤</span>
+                <span>👤</span>
+              </div>
+              <div>
+                <strong>Personalized by AI</strong>
+                <small>Built for every kind of traveller</small>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-visual">
+            <div className="map-card">
+              <div className="map-top">
+                <span>EXPLORE SRI LANKA</span>
+                <button>⌖</button>
+              </div>
+
+              <div className="island">
+                <div className="map-line line-one"></div>
+                <div className="map-line line-two"></div>
+                <div className="map-line line-three"></div>
+
+                <div className="map-pin pin-one">
+                  <span>📍</span>
+                </div>
+
+                <div className="map-pin pin-two">
+                  <span>📍</span>
+                </div>
+
+                <div className="map-pin pin-three">
+                  <span>📍</span>
+                </div>
+
+                <div className="island-shape">
+                  <span>🇱🇰</span>
+                </div>
+              </div>
+
+              <div className="map-bottom">
+                <div>
+                  <small>YOUR NEXT ADVENTURE</small>
+                  <strong>Anywhere in Sri Lanka</strong>
+                </div>
+                <button>Explore →</button>
+              </div>
+            </div>
+
+            <div className="floating-card ai-card">
+              <div className="ai-icon">✦</div>
+              <div>
+                <small>LankaVoya AI</small>
+                <strong>Ready to help</strong>
+              </div>
+              <span className="online-dot"></span>
+            </div>
+
+            <div className="floating-card voice-card">
+              <div className="voice-circle">◉</div>
+              <div>
+                <small>Voice Assistant</small>
+                <strong>Talk naturally</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* AI Search */}
+        <section className="search-section">
+          <div className="search-header">
+            <div>
+              <span className="section-label">YOUR JOURNEY STARTS HERE</span>
+              <h2>Where do you want to go?</h2>
+            </div>
+            <p>
+              Tell our AI what you love.
+              <br />
+              We’ll build the journey.
+            </p>
+          </div>
+
+          <div className="ai-search-box">
+            <div className="search-icon">⌕</div>
+
+            <div className="search-text">
+              <span>Ask LankaVoya anything...</span>
+              <small>
+                “Plan a 5-day trip around Ella under $300”
+              </small>
+            </div>
+
+            <button className="voice-button">🎙️</button>
+            <button className="search-button">→</button>
+          </div>
+
+          <div className="quick-prompts">
+            <button>🏝️ Beach getaway</button>
+            <button>⛰️ Mountain adventure</button>
+            <button>🍛 Local food experience</button>
+            <button>🌿 Hidden gems</button>
+          </div>
+        </section>
+
+        {/* Destinations */}
+        <section className="destination-section">
+          <div className="section-heading">
+            <div>
+              <span className="section-label">AI CURATED FOR YOU</span>
+              <h2>Explore Sri Lanka</h2>
+            </div>
+
+            <button className="view-all">
+              View all destinations →
+            </button>
+          </div>
+
+          <div className="destination-grid">
+            {destinations.map((destination, index) => (
+              <article className={`destination-card card-${index}`} key={destination.name}>
+                <div className="destination-overlay"></div>
+
+                <div className="destination-content">
+                  <div className="destination-icon">
+                    {destination.emoji}
+                  </div>
+
+                  <div>
+                    <span>{destination.subtitle}</span>
+                    <h3>{destination.name}</h3>
+                  </div>
+
+                  <button className="card-arrow">↗</button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* AI Features */}
+        <section className="features-section">
+          <div className="feature-intro">
+            <span className="section-label">ONE SMART COMPANION</span>
+            <h2>
+              Plan less.
+              <br />
+              <span>Experience more.</span>
+            </h2>
+            <p>
+              From your first question to your final destination,
+              LankaVoya AI stays with you throughout the journey.
+            </p>
+          </div>
+
+          <div className="feature-list">
+            <div className="feature-item">
+              <div className="feature-number">01</div>
+              <div className="feature-icon">✦</div>
+              <div>
+                <h3>Personalized AI Planning</h3>
+                <p>
+                  Get itineraries based on your interests, budget,
+                  time, and travel style.
+                </p>
+              </div>
+            </div>
+
+            <div className="feature-item">
+              <div className="feature-number">02</div>
+              <div className="feature-icon">🎙️</div>
+              <div>
+                <h3>Voice & Text Assistant</h3>
+                <p>
+                  Ask questions naturally and get instant travel
+                  guidance whenever you need it.
+                </p>
+              </div>
+            </div>
+
+            <div className="feature-item">
+              <div className="feature-number">03</div>
+              <div className="feature-icon">🗺️</div>
+              <div>
+                <h3>Smart Destination Discovery</h3>
+                <p>
+                  Find attractions, experiences, restaurants,
+                  accommodation, and hidden gems.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="cta-section">
+          <div className="cta-content">
+            <span className="section-label">YOUR SRI LANKA STORY</span>
+            <h2>
+              Ready to explore
+              <br />
+              <span>your way?</span>
+            </h2>
+            <p>
+              Let LankaVoya AI turn your travel ideas into
+              unforgettable experiences.
+            </p>
+
+            <button className="primary-btn large">
+              <span>✦</span>
+              Create My Journey
+              <span>→</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="footer">
+        <div className="footer-brand">
+          <div className="brand-mark">LV</div>
+          <div>
+            <div className="brand-name">LankaVoya</div>
+            <div className="brand-ai">AI TRAVEL COMPANION</div>
+          </div>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <p>
+          Intelligent journeys. Authentic Sri Lanka.
+        </p>
+
+        <span>© 2026 LankaVoya AI</span>
+      </footer>
+    </div>
   )
 }
 
