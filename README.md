@@ -1,16 +1,82 @@
-# React + Vite
+# 🇱🇰 LankaVoya AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+### AI-Powered Sri Lanka Travel Companion
 
-Currently, two official plugins are available:
+LankaVoya AI is an intelligent travel companion designed to help travellers discover Sri Lanka, explore destinations, and create personalized travel journeys based on their destination, budget, duration, and travel style.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- 🇱🇰 Explore Sri Lankan destinations
+- 📍 Destination and district discovery
+- 🗺️ Location and Google Maps integration
+- 🤖 AI-powered travel assistance
+- 💬 Interactive text chat
+- 🎙️ Voice travel assistant
+- 🗓️ Personalized day-by-day itineraries
+- 💰 Budget-based trip planning
+- ❤️ Couple & romantic travel planning
+- 💍 Honeymoon planning
+- 🧑‍🤝‍🧑 Friends & group trips
+- 👨‍👩‍👧 Family travel
+- 🎒 Solo travel
+- 💼 Business / office travel
+- 📸 Photography trips
+- 🏔️ Adventure travel
+- 🏖️ Beach & relaxation
+- 🍛 Food & local experiences
+- 🏛️ Culture & heritage
+- 🌿 Nature & wildlife discovery
+- 📱 Responsive mobile-friendly interface
+- 🖼️ Destination imagery and visual discovery
+- 🔗 Live location links
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🎯 Project Vision
 
-## Expanding the Oxlint configuration
+LankaVoya AI aims to make travelling in Sri Lanka easier, more personalized, and more engaging by combining destination discovery with AI-assisted travel planning.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Instead of searching across multiple platforms, travellers can start with a simple request such as:
+
+> "Plan a 4-day romantic trip to Ella under LKR 60,000."
+
+LankaVoya is designed to transform that idea into a structured travel journey.
+
+## 🧭 How It Works
+
+### 1. Choose a Destination
+
+Select or type a Sri Lankan destination or district.
+
+### 2. Tell LankaVoya About Your Trip
+
+Provide:
+
+- Number of days
+- Travel budget
+- Travel style
+- Interests
+- Trip type
+
+### 3. Generate Your Journey
+
+LankaVoya creates a personalized day-by-day travel plan.
+
+### 4. Explore & Refine
+
+Users can explore attractions, locations, travel ideas, maps, and continue the conversation with the LankaVoya assistant.
+
+## 🛠️ Technology
+
+- React
+- Vite
+- JavaScript
+- CSS
+- Browser Web Speech API
+- Google Maps links
+- Responsive Web Design
+
+## 🚀 Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Thulasi200223/LankaVoya-AI.git
